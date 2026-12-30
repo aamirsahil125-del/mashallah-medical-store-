@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ur-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MashAllah Medical Store - Order List</title>
+<style>
+:root{color-scheme:light;--bg:#eef4fb;--card:#fff;--tx:#10233f;--mu:#566b85;--ac:#0f766e;--on:#fff;--ln:#d3e0ef;--warn:#c2410c;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b1424;--card:#15233a;--tx:#eaf2ff;--mu:#9db1cc;--ac:#2dd4bf;--on:#04211d;--ln:#27405f;--warn:#fdba74}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,sans-serif;height:100%;overflow:hidden}
+html{height:100%;overflow:hidden}
+main{max-width:600px;margin:auto;padding:12px 12px 0;height:100%;display:flex;flex-direction:column}
+h1{font-size:20px;margin:0 0 10px;text-align:center;background:linear-gradient(120deg,#0f766e,#1d4ed8);color:#fff;border-radius:14px;padding:12px}
+h2{font-size:16px;margin:16px 0 6px}
+input,select,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px}
+input,select{width:100%;margin-bottom:8px}
+button{font-weight:600;cursor:pointer}
+button.p{background:linear-gradient(135deg,#0f766e,#1d4ed8);color:#fff;border:0;box-shadow:0 2px 8px #1d4ed840}
+button.ok{background:#15803d;color:#fff;border-color:#15803d}
+button.out{color:var(--warn);border-color:var(--warn)}
+button.sh{color:#dc2626;border:2px solid #dc2626}
+button.sh.on{background:#dc2626;color:#fff}
+nav{display:flex;gap:6px;margin-bottom:10px}
+#top{position:static;flex:none;background:var(--bg);padding-top:6px;border-bottom:1px solid var(--ln);margin-bottom:8px}
+#top nav{margin-bottom:6px;align-items:center}
+#top nav b{flex:1;text-align:center}
+#top nav button{flex:none;padding:8px}
+#view{flex:1;min-height:0;overflow-y:auto;padding-bottom:24px}
+#tools nav{flex-wrap:nowrap!important;overflow-x:auto}
+#tools nav button{flex:none;padding:6px 14px;border-radius:20px}
+.r{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--ln);border-left:5px solid #0f766e;border-radius:14px;padding:8px 10px;margin-bottom:6px;box-shadow:0 2px 6px #10233f14}
+.r:nth-child(even){border-left-color:#1d4ed8}
+.r div{flex:1;min-width:0;font-weight:600}
+small{display:block;color:var(--mu);font-weight:400}
+.w{color:var(--warn)}
+.card-box{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 2px 6px #10233f12}
+#splash{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 30%,#19a98f,#0b6e5f 45%,#043a33);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;animation:out .6s 2.8s forwards}
+#splash i{font-style:normal;font-size:56px;background:#fff;color:#0b6e5f;width:96px;height:96px;border-radius:50%;line-height:92px;box-shadow:0 0 0 12px #ffffff26,0 0 0 26px #ffffff12;animation:pop .8s cubic-bezier(.2,1.6,.4,1) both,beat 1.4s 1s infinite}
+#splash small{color:#ffe08a;font-size:20px;margin-top:36px;animation:up .7s .2s both}
+#splash b{font-size:32px;margin:6px 0 8px;animation:up .7s .5s both}
+#splash span{font-size:18px;opacity:.9;animation:up .7s .8s both}
+#splash em{font-style:normal;margin-top:28px;border-top:1px solid #ffffff80;padding-top:12px;color:#ffe08a;animation:up .7s 1.1s both}
+@keyframes out{to{opacity:0;visibility:hidden}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes beat{50%{transform:scale(1.08)}}
+.bar{background:linear-gradient(#bfdbfe,#60a5fa);color:#0b2559;font-weight:700;padding:8px 12px;border-radius:8px 8px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;border:2px solid #60a5fa;border-radius:0 0 8px 8px;background:var(--card)}
+.grid button{padding:18px 8px;border:1px solid var(--ln);box-shadow:0 3px 0 #60a5fa}
+.grid i{display:block;font-style:normal;font-size:34px}
+.row2{display:flex;gap:8px;align-items:center}
+.row2>*{flex:1}
+</style></head><body>
+<div id="splash" onclick="this.remove()"><i>✚</i><small>Khush Aamdeed</small><b>MashAllah Medical Store</b><span>Gulshan-e-Maymar</span><em>Owner: Imran Khan</em></div>
+<main>
+<h1>MashAllah Medical Store</h1>
+<div id="msg" class="w" style="font-size:14px;margin-bottom:4px"></div>
+<div id="top"><nav></nav><div id="tools"></div></div>
+<div id="view"></div>
+</main>
+<script>
+const BASE=`1001088|Airtal Tab 100mg
+1005847|Axesom 20mg
+1005848|Axesom 40mg
+10022000|Biforge 5/80
+1001093|Blokium DIU 50
+1001825|Combivair 400
+1001100|Cyrocin 250mg
+1001101|Cyrocin 500mg
+1004268|Herbesser 30mg
+10019604|Kestine 20mg
+1001137|Loprin 75mg
+10021866|Nebix 2.5mg
+10021873|Nebix 5mg
+1004050|Rabecid 20mg
+1009656|Ranola 500mg
+10017492|Rotaflo Device
+1008029|Skilax 5mg Tab
+1006328|Tagipmet 50/500
+10012571|Tagipmet XR 50/500
+10010715|Tiovair 30s
+10013552|Triforge 10/160/12.5
+1001184|Ulsanic Susp 120ml`.split('\n').map(l=>{const[code,name]=l.split('|');return{id:'h'+code,code,name,co:'highnoon'}});
+`Daktarin Oral Gel 20g:2,Daktarin Cream 10g:1,Gyno-Daktarin Cream 20g:1,Travocort Cream 10g:1,Cefiget 100mg/5ml Susp:2,Cefiget DS 200mg/5ml Susp:1,Azomax 200mg/5ml Susp 15ml:2,Azomax 250mg Cap:1,Azomax 500mg Tab:1,Amclav Susp 156.25mg:1,Cipesta Susp 250mg/5ml:2,Cipesta 500mg Tab:0,Claritek 250mg/5ml Granules 70ml:1,Claritek 250mg Tab:5,Claritek 500mg Tab:2,Zatofen Syrup 60ml:1,Vermox Susp:3,Velosef Susp 125mg:1,Velosef Susp 250mg:1,Velosef Cap 250mg:5,Velosef Cap 500mg:6,Reltus Cough Expectorant:1,Reltus DM Syrup:1,Reltus C&F Syrup:1,Motilium Susp 120ml:1,Motilium Tab 10mg:1,Norvasc 5mg:10,Norvasc 10mg:2,Ciproxin 500mg Tab:2,Diamicron MR 60mg:2,Osnate D Tab:9,Rigix Tab 10mg:40,Chymoral Forte:1,Anafortan Plus Tab:2,Navidoxine Tab:1,Carveda 3.125mg:1,Carveda 6.25mg:1,Carveda 12.5mg:1,Omega Cap 40mg:2,Caflam 50mg:4,Voltral 50 Tab:1,Voltral SR 100:1,Stugeron Forte 75mg:1,Imodium Cap 2mg:3,Annuva Tab:1,Theragran Ultra:1,Risek Cap 20mg:20,Risek Insta 20mg:3,Risek Insta 40mg:3,Nexum Cap 20mg:13,Nexum Cap 40mg:8,Treviamet 50/500:6,Treviamet 50/850:2,Treviamet 50/1000:1,Treviamet XR 50/500:1,Zetro 250mg Cap:4,Lipiget 10mg:3,Lipiget 20mg:6,Rovista 5mg:1,Rovista 10mg:2,Rovista 20mg:2,Montiget 10mg:4,Nebil 2.5mg:1,Nebil 5mg:4,Getryl 1mg:1,Getryl 2mg:3,Getryl 3mg:4,Getryl 4mg:1,Getformin 2/500:3,Leflox 250mg:6,Leflox 500mg:2,Fexet 60mg:2,Fexet 120mg:3,Fexet D 60/120:1,Moxiget 400mg:2,Celbexx 100mg:2,Celbexx 200mg:3,Tamsolin 0.4mg:3,Gonadil-F Cap:2,HCQ 200mg:1,Gabix 300mg:1,Tioget 18mcg:1,Mebever MR 200mg:2,Advant 8mg:1`.split(',').filter(l=>!l.endsWith(':0')).forEach(l=>{const[name,n]=l.split(':');BASE.push({id:'m_'+name.replace(/\W+/g,'_'),code:'',name,n:+n,co:'muller'})});
+`2923|Arinac Susp 120ml|2,2924|Brufen DS Susp 90ml|10,3842|Brufen Susp 120ml|6,2928|Entamizole Susp 90ml|4,2931|Klaricid DS Granules 60ml|2,2935|Vi-Daylin Syrup 120ml|1,2937|Vidaylin-L Syrup 120ml|1,2926|Cecon Drops 10ml|1,2934|Surbex Syrup 120ml|1,2929|Epival Syrup 120ml|1,2909|Epival 250mg Tab|1,2911|Epival CR 500mg Tab|1,2921|Serc 8mg|1,2919|Serc 16mg|2,2920|Serc 24mg|2,2917|Prothiaden 25mg|1,2918|Prothiaden 75mg|1,2847|Flexin 250mg Tab|1,5555|Brufen Tab 200mg|6,2903|Bevidox Tab 60s|1,2874|Cremaffin Emulsion 120ml|1,3647|Citralka Liquid 120ml|4,164|Inderal 10mg|10,165|Inderal 40mg|2,172|Tenormin 25mg|3,173|Tenormin 50mg|4,177|Zestril 10mg|1`.split(',').forEach(l=>{const[code,name,n]=l.split('|');BASE.push({id:'u'+code,code,name,n:+n,co:'udl'})});
+`sami:Novidat 250mg Tab:3,sami:Novidat 500mg Tab:1,sami:Novidat 125mg/5ml Susp:1,sami:Novidat 250mg/5ml Susp:2,sami:Novidat 200mg Inj:1,sami:Novidat DS 400mg Inj:1,sami:Tonoflex P Tab:5,sami:Rolac 100mg Cap:2,sami:Dicloran 50mg Tab:5,sami:Dicloran SR 100mg:1,sami:Dicloran Gel:1,sami:Azitma 250mg Tab:1,sami:Ontiv 8mg Tab:1,sami:NovoTEph 20mg Cap:1,sami:NovoTEph 40mg Cap:1,sami:Breeky 200mcg:4,sami:Movax 2mg:2,sami:Movax 4mg:1,sami:Antial 10mg Tab:1,sami:Antial Oral Solution:1,sami:Neo Antial Syrup:1,sami:Nims 100mg:4,sami:Orglu Tab:1,sami:Provas Duo:1,sami:Provas-N Tab:1,sami:Provas-N Forte:3,sami:Caricef 200mg Tab:1,sami:Caricef Susp 100mg/5ml:1,sami:Caricef DS Susp:2,sami:Lagita Advance Susp:2,sami:Lacasil Syrup 120ml:1,sami:Trimetabol Syrup:2,udl:Brufen Cream 30g:2,muller:Fastum Gel 50g:2,muller:Keflex Drops:1,muller:Ceclor 125mg Susp:1,muller:Ceclor Drops:1`.split(',').forEach(l=>{const[co,name,n]=l.split(':');BASE.push({id:'x_'+name.replace(/\W+/g,'_'),code:co=='udl'?'2907':'',name,n:+n,co})});
+
+const DAYS=['Itwar','Peer','Mangal','Budh','Jumerat','Juma','Hafta'];
+const STORE_KEY='mashallah_medical_data_v1';
+const GEMINI_KEY_STORAGE='gemini_api_key';
+
+let db=null,tab=-1,q='',me='',sel='',showNewStockForm=false;
+const data={state:{},items:{},companies:{},stock:{},rates:{},sales:{}};
+const PIC=[2,2,4,2,1,3,11,6,1,2,8,1,2,1,1,1,2,5,1,1,1,1];
+
+try{
+  me=localStorage.getItem('me')||'';
+  const saved=localStorage.getItem(STORE_KEY);
+  if(saved){const parsed=JSON.parse(saved);for(const k of Object.keys(data)){if(parsed[k]&&typeof parsed[k]=='object')data[k]=parsed[k]}}
+}catch(e){}
+
+function persistLocal(){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(data))}catch(e){}
+}
+
+const $=id=>document.getElementById(id);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const btn=(t,f,c='')=>el('button',{textContent:t,onclick:f,className:c});
+const row=(title,sub,...btns)=>el('div',{className:'r'},el('div',{},title,el('small',{textContent:sub})),...btns);
+
+const qty=id=>{if(data.stock[id])return data.stock[id].n;const k=BASE.findIndex(b=>b.id==id);return k<0?0:PIC[k]??BASE[k].n};
+const mark=i=>save('state',i.id,{status:'short',qty:1,by:me||'Naam nahi',at:Date.now()});
+const companies=()=>({highnoon:{name:'Highnoon',days:[2,5]},muller:{name:'Muller & Phipps',days:[1,2,4,5]},udl:{name:'UDL',days:[1,4]},sami:{name:'Sami',days:[1,5]},unknown:{name:'Company maloom nahi',days:[]},...data.companies});
+const items=()=>[...Object.entries(data.items).map(([id,v])=>({id,...v})).reverse(),...BASE];
+const next=days=>{const t=new Date().getDay();if(!days||!days.length)return'Din set nahi';const d=Math.min(...days.map(x=>(x-t+7)%7));return d==0?'Aaj visit hai':d==1?'Kal visit hai':'Agli visit: '+DAYS[(t+d)%7]};
+const visits=d=>d&&d.length?'Hafte mein '+d.length+' visit ('+[...d].sort().map(x=>DAYS[x]).join(', ')+')':'Din set nahi';
+
+function findOrCreateCompany(companyName){
+  const clean=(companyName||'').trim();
+  if(!clean)return'unknown';
+  const existing=Object.entries(companies()).find(([id,c])=>c.name.toLowerCase()==clean.toLowerCase());
+  if(existing)return existing[0];
+  const cid='c'+Date.now()+Math.floor(Math.random()*100);
+  save('companies',cid,{name:clean,days:[]});
+  return cid;
+}
+
+function chips(box){
+  box.append(el('nav',{},...[['','Sab'],...Object.entries(companies()).map(([id,c])=>[id,c.name])].map(([id,t])=>btn(t,()=>{sel=id;document.activeElement.blur();render()},sel==id?'p':''))));
+  box.lastChild.style.flexWrap='wrap';
+}
+
+async function save(col,id,val){
+  const old=data[col][id];
+  if(val)data[col][id]=val;else delete data[col][id];
+  persistLocal();
+  render();
+  if(!db)return;
+  try{const r=db.doc(col+'/'+id);val?await r.set(val):await r.delete();$('msg').textContent=''}
+  catch(e){if(old)data[col][id]=old;else delete data[col][id];persistLocal();$('msg').textContent='Online save nahi hua, phone mein save hai.';render()}
+}
+
+const MENU=[
+  [6,'Bill Scan (AI)','📷'],
+  [5,'Short Likhen','✏️'],
+  [0,'Sales','🧾'],
+  [3,'Purchase / Naya Stock','📦'],
+  [4,'Rate Update','🏷'],
+  [1,'Order List','📋'],
+  [2,'Items / Company','➕'],
+  [7,'Profit','💰']
+];
+const go=i=>{tab=i;q='';showNewStockForm=false;document.activeElement.blur();$('view').scrollTop=0;render()};
+
+function menu(v){
+  v.append(
+    el('div',{className:'bar',textContent:'MAIN MENU'}),
+    el('div',{className:'grid'},...MENU.map(([i,t,c])=>el('button',{onclick:()=>go(i)},el('i',{textContent:c}),t)))
+  );
+  const info=el('div',{className:'card-box',style:'margin-top:12px;font-size:14px;color:var(--mu)'},
+    'Data is phone/browser mein automatically save hota hai. Bill Scan ab ',
+    el('b',{textContent:'Gemini AI'}),' se chalta hai.'
+  );
+  v.append(info);
+}
+
+function extra(i,co){
+  const buy=tab==3,rate=data.rates[i.id]?.r;
+  const n=el('input',{type:'number',min:0,inputMode:'decimal',value:buy?'':(rate||''),placeholder:buy?'Kitni aayi':'Naya rate',ariaLabel:buy?'Kitni aayi':'Bechne ka rate'});
+  const cp=el('input',{type:'number',min:0,inputMode:'decimal',value:data.rates[i.id]?.c||'',placeholder:'Khareed (purchase) rate',ariaLabel:'Khareed rate',hidden:buy});
+  cp.style.cssText='width:190px;margin:0';n.style.cssText='width:120px;margin:0';
+  const pk=el('input',{type:'number',min:1,value:data.rates[i.id]?.p||'',placeholder:'Is rate mein kitni goli',ariaLabel:'Is rate mein kitni goli',hidden:buy});
+  pk.style.cssText='width:190px;margin:0';
+  const b=btn(buy?'Maal add':'Rate save',async()=>{
+    const x=+n.value,u=Math.floor(+pk.value)||0;
+    if(!(x>0))return;
+    if(!buy&&!u){$('msg').textContent=i.name+': is rate mein kitni goli hain, woh bhi likhen.';pk.focus();return}
+    document.activeElement.blur();
+    if(buy){
+      await save('stock',i.id,{n:qty(i.id)+Math.floor(x)});
+      if(data.state[i.id])await save('state',i.id,null);
+      $('msg').textContent='✔ '+i.name+' mein '+Math.floor(x)+' add ho gaya';
+    }else{
+      await save('rates',i.id,{r:x,p:u,c:+cp.value||0});
+      $('msg').textContent='✔ '+i.name+' ka rate save ho gaya';
+    }
+    render();
+  },'p');
+  const card=row(i.name,co+' • Pari: '+qty(i.id)+' • Rate: '+(rate?'Rs '+rate:'set nahi'),n,cp,pk,b);
+  card.style.flexWrap='wrap';card.firstChild.style.flexBasis='100%';return card;
+}
+
+function calc(id){
+  const x=data.rates[id];
+  if(!x||!x.p){const b=btn('₨ Rate daalen (phir hisaab hoga)',()=>{go(4);q=items().find(i=>i.id==id)?.name||'';render()});b.style.flexBasis='100%';return b}
+  const out=el('b',{textContent:''});
+  const n=el('input',{type:'number',min:1,inputMode:'numeric',placeholder:'Kitni deni',ariaLabel:'Kitni deni',oninput:e=>{const k=+e.target.value;out.textContent=k>0?k+' = Rs '+(x.r/x.p*k).toFixed(2):''}});
+  n.style.cssText='width:130px;margin:0 8px 0 0';
+  const sell=btn('Bech diya',()=>{
+    const k=+n.value;if(!(k>0))return;document.activeElement.blur();
+    const amt=x.r/x.p*k,pr=x.c?(x.r-x.c)/x.p*k:0,no=x.c?0:amt;record(amt,pr,no);
+    const m=$('msg');m.replaceChildren('✔ Sale: Rs '+amt.toFixed(2)+' ',btn('Wapas',()=>{record(-amt,-pr,-no);m.textContent='Sale wapas ho gayi'}));n.value='';out.textContent='';
+  },'p');
+  const w=el('span',{},n,sell,' ',out);w.style.flexBasis='100%';return w;
+}
+
+/* ==================== GEMINI AI BILL SCANNER ==================== */
+let bill=null,note='',busy=false,scanCoName='';
+const getGeminiKey=()=>{try{return localStorage.getItem(GEMINI_KEY_STORAGE)||''}catch(e){return''}};
+const setGeminiKey=k=>{try{localStorage.setItem(GEMINI_KEY_STORAGE,k.trim())}catch(e){}};
+
+function fileToBase64(file){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onload=()=>{const out=String(r.result||'');res(out.split(',')[1]||'')};
+    r.onerror=rej;
+    r.readAsDataURL(file);
+  });
+}
+
+function scan(v){
+  const savedKey=getGeminiKey();
+  const keyBox=el('div',{className:'card-box'});
+  const keyInput=el('input',{type:'password',value:savedKey,placeholder:'Apni Gemini API Key paste karen (AIza...)',ariaLabel:'Gemini API Key'});
+  const saveKeyBtn=btn('Key Save karen',()=>{
+    const val=keyInput.value.trim();
+    if(!val){note='Pehle Gemini API key likhen.';render();return}
+    setGeminiKey(val);
+    note='✔ Gemini API Key save ho gayi! Ab bill ki photo select karen.';
+    render();
+  },'p');
+  keyBox.append(
+    el('div',{style:'font-weight:700;margin-bottom:6px'},savedKey?'✅ Gemini AI Scan Ready':'🔑 Gemini AI Setup'),
+    el('small',{style:'margin-bottom:8px'},'Google AI Studio (aistudio.google.com) se free Gemini API key lekar neeche save karen.'),
+    keyInput,
+    saveKeyBtn
+  );
+  v.append(keyBox);
+
+  const pick=el('input',{type:'file',accept:'image/*',capture:'environment',ariaLabel:'Bill ki photo',disabled:busy,onchange:()=>readWithGemini(pick.files[0])});
+  const pickBox=el('div',{className:'card-box'},
+    el('div',{style:'font-weight:700;margin-bottom:6px'},'Bill ki seedhi, saaf photo len:'),
+    pick,
+    note?el('p',{className:'w',style:'margin:6px 0 0;font-weight:600',textContent:note}):''
+  );
+  v.append(pickBox);
+
+  if(!bill)return;
+
+  const coInput=el('input',{placeholder:'Nayi company ka naam (agar nayi ho)',value:scanCoName,oninput:e=>scanCoName=e.target.value});
+  v.append(
+    el('div',{className:'card-box'},
+      el('div',{style:'font-weight:700;margin-bottom:6px'},'Naye items ke liye company (optional):'),
+      coInput,
+      el('small',{},'Agar list mein nahi milne wala item kisi nayi company ka hai to upar uska naam likh den.')
+    )
+  );
+
+  const rows=bill.map(x=>{
+    const i=items().find(a=>a.id==x.id);
+    const ck=el('input',{type:'checkbox',checked:true,ariaLabel:'Shamil karen'});ck.style.cssText='width:24px;height:24px;margin:0';
+    const n=el('input',{type:'number',min:0,value:x.qty||0,ariaLabel:'Ginti'});n.style.cssText='width:70px;margin:0';
+    v.append(row(i?i.name:x.name+' (nayi)','Bill par: '+x.name,n,ck));
+    return{i,x,n,ck};
+  });
+
+  v.append(btn('Check kar liya, stock add karen',async()=>{
+    const list=rows.filter(a=>a.ck.checked&&+a.n.value>0);
+    if(!list.length)return;
+    const cid=scanCoName.trim()?findOrCreateCompany(scanCoName):'unknown';
+    bill=null;note='Save ho raha hai…';document.activeElement.blur();render();
+    let k=0;
+    for(const a of list){
+      let id=a.i?.id;
+      if(!id){
+        id='i'+Date.now()+k;
+        await save('items',id,{name:a.x.name,code:'',co:cid});
+      }
+      await save('stock',id,{n:qty(id)+Math.floor(+a.n.value)});
+      if(data.state[id])await save('state',id,null);
+      k++;
+    }
+    note='✔ '+k+' item ka stock add ho gaya.';
+    scanCoName='';
+    render();
+  },'p'));
+}
+
+async function readWithGemini(file){
+  if(!file)return;
+  const apiKey=getGeminiKey();
+  if(!apiKey){
+    note='Pehle upar Gemini API Key save karen.';
+    render();
+    return;
+  }
+  busy=true;bill=null;note='Gemini AI se bill parha ja raha hai…';document.activeElement.blur();render();
+  try{
+    const b64=await fileToBase64(file);
+    const mime=file.type||'image/jpeg';
+    const prompt='This image is a supplier bill or invoice for a pharmacy in Pakistan. Read every medicine line. Reply with ONLY a valid JSON array like [{"id":"abc","name":"text as printed","qty":10}]. qty is the quantity received including bonus, as a whole number; use 0 if unreadable. id is the id from the list below only when brand, strength and form clearly match; otherwise null. Do not guess.\n\n'+items().map(i=>i.id+' = '+i.name).join('\n');
+
+    const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(apiKey),{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        contents:[{parts:[{text:prompt},{inline_data:{mime_type:mime,data:b64}}]}],
+        generationConfig:{response_mime_type:'application/json'}
+      })
+    });
+    if(!res.ok){
+      const errData=await res.json().catch(()=>({}));
+      throw new Error(errData?.error?.message||'HTTP '+res.status);
+    }
+    const json=await res.json();
+    const text=json?.candidates?.[0]?.content?.parts?.[0]?.text||'[]';
+    const cleanText=text.replace(/```json|```/g,'').trim();
+    const out=JSON.parse(cleanText);
+    bill=(Array.isArray(out)?out:[]).filter(x=>x&&x.name).map(x=>({id:x.id,name:String(x.name),qty:Math.max(0,Math.floor(+x.qty)||0)}));
+    note=bill.length?'Har line bill se mila len, phir neeche button dabayen.':'Koi item nahi parha gaya. Saaf photo dobara len.';
+  }catch(e){
+    note='Bill scan fail: '+(e.message||'Dobara koshish karen.');
+  }
+  busy=false;render();
+}
+/* ================================================================ */
+
+const today=()=>new Date().toLocaleDateString('en-CA');
+function record(amt,pr,no){
+  const d=today(),who=me||'Staff',id=d+'_'+who,o=data.sales[id]||{s:0,p:0,x:0};
+  save('sales',id,{d,by:who,s:o.s+amt,p:o.p+pr,x:(o.x||0)+no});
+}
+function profit(v){
+  const all=Object.values(data.sales),sum=f=>all.filter(f).reduce((t,a)=>({s:t.s+a.s,p:t.p+a.p,x:t.x+(a.x||0)}),{s:0,p:0,x:0});
+  const card=(t,a)=>v.append(row(t,'Sale: Rs '+a.s.toFixed(0)+(a.x>0.5?' • Rs '+a.x.toFixed(0)+' ki sale ka khareed rate nahi':''),el('b',{textContent:'Profit Rs '+a.p.toFixed(0)})));
+  card('Aaj',sum(a=>a.d==today()));card('Is mahine',sum(a=>a.d.slice(0,7)==today().slice(0,7)));
+  v.append(el('h2',{textContent:'Aaj staff wise'}));all.filter(a=>a.d==today()).forEach(a=>card(a.by,a));
+}
+
+function quick(v){
+  const inp=el('input',{placeholder:'Short dawai ka naam likhen',autocomplete:'off'}),out=el('div');
+  const done=()=>{document.activeElement.blur();render()};
+  const co=el('select',{},...Object.entries(companies()).map(([id,c])=>el('option',{value:id,textContent:c.name})));co.value='unknown';
+  const show=()=>{
+    const t=inp.value.trim().toLowerCase();out.replaceChildren();
+    if(!t){
+      Object.keys(data.state).forEach(id=>{const i=items().find(x=>x.id==id);if(i)out.append(row(i.name,(companies()[i.co]?.name||'')+' • '+data.state[id].by,el('span',{textContent:'✓'})))});
+      return;
+    }
+    const found=items().filter(i=>i.name.toLowerCase().includes(t));
+    found.slice(0,8).forEach(i=>out.append(row(i.name,companies()[i.co]?.name||'',data.state[i.id]?el('span',{textContent:'✓ likha hai'}):btn('Short',()=>{mark(i);done()},'p'))));
+    if(!found.some(i=>i.name.toLowerCase()==t))
+      out.append(el('p',{textContent:'List mein nahi? Company chunen (maloom na ho to rehne den):'}),co,btn('"'+inp.value.trim()+'" short likhen',()=>{const id='i'+Date.now();save('items',id,{name:inp.value.trim(),code:'',co:co.value});mark({id});done()},'p'));
+  };
+  inp.oninput=show;v.append(inp,out);show();
+}
+
+function newCompanyStockPanel(){
+  const wrap=el('div',{className:'card-box'});
+  const toggleBtn=btn(showNewStockForm?'▲ Nayi Company ka Stock band karen':'➕ Nayi Company ka Stock / Item add karen',()=>{
+    showNewStockForm=!showNewStockForm;render();
+  },showNewStockForm?'':'p');
+  toggleBtn.style.width='100%';
+  wrap.append(toggleBtn);
+  if(!showNewStockForm)return wrap;
+
+  const coName=el('input',{placeholder:'Nayi Company ka naam (maslan: Getz, Bosch, GSK)'});
+  const itemName=el('input',{placeholder:'Dawai / Item ka naam aur mg'});
+  const itemCode=el('input',{placeholder:'Code (agar ho, warna khali chor den)'});
+  const itemQty=el('input',{type:'number',min:1,value:'1',placeholder:'Kitni quantity aayi'});
+  const saveBtn=btn('Company + Item + Stock Save karen',async()=>{
+    const cn=coName.value.trim(),inm=itemName.value.trim(),qval=Math.max(0,Math.floor(+itemQty.value)||0);
+    if(!cn){$('msg').textContent='Company ka naam likhen.';coName.focus();return}
+    if(!inm){$('msg').textContent='Dawai / Item ka naam likhen.';itemName.focus();return}
+    const cid=findOrCreateCompany(cn);
+    const id='i'+Date.now();
+    await save('items',id,{name:inm,code:itemCode.value.trim(),co:cid});
+    await save('stock',id,{n:qval});
+    sel=cid;q='';showNewStockForm=false;
+    $('msg').textContent='✔ '+cn+' ka item "'+inm+'" ('+qval+') add ho gaya!';
+    render();
+  },'p');
+  saveBtn.style.width='100%';
+
+  wrap.append(
+    el('div',{style:'margin-top:10px'},
+      el('small',{style:'margin-bottom:4px'},'Nayi company ka stock aaya hai to yahan company ka naam aur item add karen:'),
+      coName,itemName,
+      el('div',{className:'row2'},itemCode,itemQty),
+      saveBtn
+    )
+  );
+  return wrap;
+}
+
+function list(box){
+  box.replaceChildren();
+  items().filter(i=>(!sel||i.co==sel)&&(i.name+' '+i.code).toLowerCase().includes(q.toLowerCase())).forEach(i=>{
+    const s=data.state[i.id],co=companies()[i.co]?.name||'';
+    if(tab>2){box.append(extra(i,co));return}
+    const n=el('input',{type:'number',min:0,value:qty(i.id),ariaLabel:'Stock',onchange:e=>save('stock',i.id,{n:Math.max(0,Math.floor(+e.target.value)||0)})});n.style.cssText='width:58px;margin:0';
+    const sold=btn('−1',async()=>{const left=Math.max(0,qty(i.id)-1);await save('stock',i.id,{n:left});if(left<=1&&!data.state[i.id])await mark(i)});
+    sold.disabled=qty(i.id)==0;
+    box.append(row(i.name,co+(data.rates[i.id]?' • Rs '+data.rates[i.id].r:'')+' • Pari hain: '+qty(i.id)+(s?' • '+(s.status=='short'?'Short: ':'Order diya: ')+s.by:''),n,sold,
+      btn(qty(i.id)==0?'Khatam':'Available',()=>{if(s)save('state',i.id,null)},s?'':(qty(i.id)==0?'out':'ok')),
+      btn(s?'Short ✓':'Short',()=>{sel=i.co;tab=1;document.activeElement.blur();s?render():mark(i)},s?'sh on':'sh'),calc(i.id)));
+  });
+  [...box.children].forEach(x=>x.style.flexWrap='wrap');
+  [...box.querySelectorAll('.r>div')].forEach(x=>x.style.flexBasis='100%');
+}
+
+function order(v){
+  let any=false;chips($('tools'));
+  for(const[cid,c]of Object.entries(companies())){
+    if(sel&&sel!=cid)continue;
+    const rows=items().filter(i=>i.co==cid&&data.state[i.id]);
+    if(!rows.length)continue;
+    any=true;
+    v.append(el('h2',{textContent:c.name+' — '+visits(c.days)+' — '+next(c.days)}));
+    rows.forEach(i=>{
+      const s=data.state[i.id];
+      const n=el('input',{type:'number',min:1,value:s.qty,ariaLabel:'Quantity',onchange:e=>save('state',i.id,{...s,qty:Math.max(1,+e.target.value||1)})});n.style.cssText='width:64px;margin:0';
+      v.append(row(i.name,(s.status=='short'?'Short':'Order diya')+' • Pari: '+qty(i.id)+' • '+s.by,n,
+        s.status=='short'?btn('Order diya',()=>save('state',i.id,{...s,status:'ordered'})):btn('Maal aa gaya',()=>save('state',i.id,null),'p'),
+        btn('✕',()=>save('state',i.id,null))));
+    });
+    const text=c.name+' order\n'+rows.filter(i=>data.state[i.id].status=='short').map(i=>(i.code?i.code+' ':'')+i.name+' x '+data.state[i.id].qty).join('\n');
+    const out=el('textarea',{value:text,readOnly:true,rows:6,hidden:true});out.style.width='100%';
+    const b=btn('WhatsApp ke liye copy',async()=>{try{await navigator.clipboard.writeText(text);b.textContent='Copy ho gaya'}catch(e){out.hidden=false;out.select()}});
+    v.append(b,out);
+  }
+  if(!any)v.append(el('p',{textContent:'Abhi koi item short nahi.'}));
+}
+
+function add(v){
+  const name=el('input',{placeholder:'Dawai ka naam aur mg'});
+  const code=el('input',{placeholder:'Code (agar ho)'});
+  const co=el('select',{},
+    el('option',{value:'__new__',textContent:'+ Nayi Company likhen...'}),
+    ...Object.entries(companies()).map(([id,c])=>el('option',{value:id,textContent:c.name}))
+  );
+  co.value=Object.keys(companies())[0]||'unknown';
+  const newCoInput=el('input',{placeholder:'Nayi company ka naam likhen',hidden:true});
+  co.onchange=()=>{newCoInput.hidden=co.value!=='__new__';if(!newCoInput.hidden)newCoInput.focus()};
+  const num=el('input',{type:'number',min:0,placeholder:'Kitni pari hain'});
+
+  v.append(el('h2',{textContent:'Nayi dawai / Nayi company ka stock'}),name,code,co,newCoInput,num,btn('Dawai add karen',()=>{
+    const n=name.value.trim();if(!n)return;
+    if(items().some(i=>i.name.toLowerCase()==n.toLowerCase())){$('msg').textContent='Yeh dawai pehle se hai.';return}
+    let cid=co.value;
+    if(cid==='__new__'){
+      const cn=newCoInput.value.trim();
+      if(!cn){$('msg').textContent='Nayi company ka naam likhen.';newCoInput.focus();return}
+      cid=findOrCreateCompany(cn);
+    }
+    const id='i'+Date.now(),k=Math.max(0,Math.floor(+num.value)||0);
+    document.activeElement.blur();tab=0;sel=cid;q=n;
+    Promise.all([save('items',id,{name:n,code:code.value.trim(),co:cid}),save('stock',id,{n:k})]).then(()=>{$('msg').textContent='✔ '+n+' add ho gayi'});
+  },'p'));
+
+  v.append(el('h2',{textContent:'Company visits'}));
+  for(const[id,c]of Object.entries(companies())){
+    const ck=DAYS.map((d,i)=>el('input',{type:'checkbox',checked:(c.days||[]).includes(i),style:'width:auto;margin:0 4px 0 0'}));
+    const info=el('small',{textContent:visits(c.days)});
+    const card=el('div',{className:'r'},el('div',{},c.name,info,el('p',{},...ck.map((x,i)=>el('label',{style:'display:inline-block;margin:4px 10px 4px 0;font-weight:400'},x,DAYS[i]))),btn('Din save karen',()=>{const days=ck.flatMap((x,i)=>x.checked?[i]:[]);info.textContent=visits(days)+' ✔';save('companies',id,{name:c.name,days})},'p')));
+    v.append(card);
+  }
+
+  const cn=el('input',{placeholder:'Company ka naam'}),boxes=DAYS.map((d,i)=>el('label',{style:'display:inline-block;margin-right:8px'},el('input',{type:'checkbox',value:i,style:'width:auto;margin-right:4px'}),d));
+  v.append(el('h2',{textContent:'Sirf nayi company add karen'}),cn,el('p',{},...boxes),btn('Company add karen',()=>{
+    const n=cn.value.trim();if(!n)return;
+    const cid='c'+Date.now();
+    save('companies',cid,{name:n,days:boxes.map(b=>b.firstChild).filter(x=>x.checked).map(x=>+x.value)});
+    cn.value='';
+    $('msg').textContent='✔ Company "'+n+'" add ho gayi';
+  },'p'));
+}
+
+function render(){
+  const v=$('view'),a=document.activeElement;
+  if(a&&document.querySelector('main').contains(a)&&(a.tagName=='INPUT'||a.tagName=='SELECT')&&tab!=1&&tab!=2&&tab!=6){
+    if(tab==0||tab==3||tab==4)list($('list'));return;
+  }
+  const nav=document.querySelector('nav');
+  const title=MENU.find(m=>m[0]==tab);
+  nav.replaceChildren(...(title?[btn('← Menu',()=>go(-1)),el('b',{textContent:title[1]}),btn('Order ('+Object.keys(data.state).length+')',()=>go(1),'p')]:[]));
+  const y=v.scrollTop;requestAnimationFrame(()=>{v.scrollTop=y});
+  v.replaceChildren();$('tools').replaceChildren();
+
+  if(tab<0)menu(v);
+  else if(tab==5)quick(v);
+  else if(tab==6)scan(v);
+  else if(tab==7)profit(v);
+  else if(tab==0||tab>2){
+    const box=el('div',{id:'list'});
+    if(tab==3)v.append(newCompanyStockPanel());
+    v.append(Object.assign(el('select',{ariaLabel:'Aap ka naam',onchange:e=>{me=e.target.value;try{localStorage.setItem('me',me)}catch(x){}}},...['','Imran','Irfan','Aamir'].map(n=>el('option',{value:n,textContent:n||'Apna naam chunen'}))),{value:me}));
+    $('tools').append(el('input',{placeholder:'Dawai talash karen',value:q,oninput:e=>{q=e.target.value;list(box)}}));
+    chips($('tools'));
+    v.append(box);
+    list(box);
+  }
+  else tab==1?order(v):add(v);
+}
+
+render();
+</script></body></html>
